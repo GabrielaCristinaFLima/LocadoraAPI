@@ -1,0 +1,18 @@
+﻿COMO EXECUTAR
+
+Requisitos: .NET 9 SDK/Runtime. Se houver apenas o .NET 10, use antes de rodar os testes:
+  $env:DOTNET_ROLL_FORWARD = "Major"        (PowerShell)
+
+Testes (na raiz, onde esta o LocadoraAPI.sln):
+  dotnet build
+  dotnet test
+
+Cobertura + relatorio HTML:
+  cd LocadoraAPI.Tests
+  .\rodar-cobertura.ps1
+  Abrir CoverageReport\index.html
+
+Estrutura:
+  LocadoraAPI-4.0/    projeto da API (Controllers, Models, Data, Migrations, LocadoraFront)
+  LocadoraAPI.Tests/  testes xUnit, configuracao de cobertura e CoverageReport
+  docs/               metricas, cobertura, casos de teste, defeitos

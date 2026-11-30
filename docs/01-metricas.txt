@@ -1,0 +1,38 @@
+﻿METRICAS DO PROJETO - LocadoraAPI
+Data da medicao: 30/11/2026
+Stack: C# / ASP.NET Core Web API (.NET 9), EF Core 9, xUnit 2.9.2, EF InMemory
+
+1. INVENTARIO DO SOFTWARE (codigo de producao, sem Migrations)
+- Classes C#: 13 (6 controllers, 5 models, 1 DTO, 1 DbContext)
+- Arquivos C# de producao: 14 (13 classes + Program.cs)
+- Arquivos/classes em escopo de cobertura: 13 (Program.cs e Migrations excluidos)
+- Metodos declarados no codigo: 41 com construtores / 33 sem construtores
+  (30 actions de controller + 2 auxiliares + OnModelCreating)
+- Metodos segundo a ferramenta de cobertura: 85 (inclui acessadores e membros gerados)
+
+2. REQUISITOS MINIMOS
+- >= 10 classes/arquivos ........ 13 ....... ATENDIDO
+- >= 20 metodos/funcoes ......... 33 ....... ATENDIDO
+- >= 70% de cobertura ........... 98,5% .... ATENDIDO
+
+3. CASOS DE TESTE
+- Total criado: 86 ([Fact])
+- Aprovados: 86 | Falhos: 0 | Ignorados: 0
+- AlugueisControllerTests ........ 20
+- VeiculosControllerTests ........ 12
+- ClientesControllerTests ........ 10
+- CategoriasControllerTests ...... 10
+- FabricantesControllerTests ..... 10
+- RelatoriosControllerTests ....... 9
+- ModelsEContextTests ............ 15
+
+4. COBERTURA MEDIDA (coverlet + ReportGenerator 5.6.1)
+- Linhas: 98,5% (416 de 422)
+- Ramos: 95% (57 de 60)
+- Metodos: 100% (85 de 85)
+- Metodos totalmente cobertos: 96,4% (82 de 85)
+- Classes: 13 de 13 exercitadas
+
+5. ARQUIVOS TESTADOS x EXISTENTES
+- Classes testadas: 13 de 13 (100%)
+- Metodos testados: 85 de 85 (ferramenta) / 33 de 33 declarados sem construtores

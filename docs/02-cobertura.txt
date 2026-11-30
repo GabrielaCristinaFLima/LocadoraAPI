@@ -1,0 +1,37 @@
+﻿CALCULO DE COBERTURA - METODOLOGIA E RESULTADO
+
+Ferramentas:
+- coverlet.collector 6.0.2 (coleta, formato Cobertura XML)
+- ReportGenerator 5.6.1 (relatorio HTML e Summary.txt)
+- Executor: dotnet test (xUnit 2.9.2)
+
+Formula:
+  Cobertura de linhas = linhas cobertas / linhas coletaveis x 100
+  416 / 422 x 100 = 98,5%
+
+Exclusoes (arquivo coverlet.runsettings):
+- Migrations/** : codigo gerado automaticamente pelo EF Core
+- Program.cs    : bootstrap da aplicacao (sem logica de negocio)
+O front-end estatico (HTML/JS/CSS) esta fora do escopo dos testes.
+
+Comando para reproduzir:
+  cd LocadoraAPI.Tests
+  dotnet test --settings coverlet.runsettings --collect:"XPlat Code Coverage" --results-directory TestResults
+  reportgenerator "-reports:TestResults/**/coverage.cobertura.xml" "-targetdir:CoverageReport" "-reporttypes:Html;TextSummary"
+
+Cobertura por classe:
+  AlugueisController .... 100%
+  CategoriasController ..  96%
+  ClientesController .... 100%
+  FabricantesController ..  96%
+  RelatoriosController .. 100%
+  VeiculosController .... 97,5%
+  LocadoraContext ....... 100%
+  ClienteCreateDTO ...... 100%
+  Models (5 classes) .... 100%
+
+Nao coberto (6 linhas / 3 ramos): ramo "throw;" do catch de DbUpdateConcurrencyException
+nos metodos Put de Categorias, Fabricantes e Veiculos (exige erro de concorrencia real).
+
+Relatorio completo: LocadoraAPI.Tests/CoverageReport/index.html
+Resumo bruto da ferramenta: docs/02b-summary-ferramenta.txt

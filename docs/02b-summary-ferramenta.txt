@@ -1,0 +1,35 @@
+Summary
+  Generated on: 11/30/2026 - 13:41:32
+  Coverage date: 11/30/2026 - 13:41:29
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 13
+  Files: 13
+  Line coverage: 98.5%
+  Covered lines: 416
+  Uncovered lines: 6
+  Coverable lines: 422
+  Total lines: 891
+  Branch coverage: 95% (57 of 60)
+  Covered branches: 57
+  Total branches: 60
+  Method coverage: 100% (85 of 85)
+  Full method coverage: 96.4% (82 of 85)
+  Covered methods: 85
+  Fully covered methods: 82
+  Total methods: 85
+
+LocadoraAPI                                       98.5%
+  LocadoraAPI.Controllers.AlugueisController       100%
+  LocadoraAPI.Controllers.CategoriasController      96%
+  LocadoraAPI.Controllers.ClientesController       100%
+  LocadoraAPI.Controllers.FabricantesController     96%
+  LocadoraAPI.Controllers.RelatoriosController     100%
+  LocadoraAPI.Controllers.VeiculosController      97.5%
+  LocadoraAPI.Data.LocadoraContext                 100%
+  LocadoraAPI.DTOs.ClienteCreateDTO                100%
+  LocadoraAPI.Models.Aluguel                       100%
+  LocadoraAPI.Models.Categoria                     100%
+  LocadoraAPI.Models.Cliente                       100%
+  LocadoraAPI.Models.Fabricante                    100%
+  LocadoraAPI.Models.Veiculo                       100%

@@ -1,0 +1,11 @@
+﻿DEFEITOS, RISCOS E LIMITACOES ENCONTRADOS
+
+1. PostAluguel valida o saldo do cliente mas nunca o debita (teste
+   PostAluguel_Valido_NaoDebitaSaldoDoCliente_DocumentaDefeito documenta o comportamento).
+2. O EF InMemory nao aplica indices unicos: CPF e placa duplicados nao sao testaveis neste banco.
+3. PostVeiculo nao zera o Id, ao contrario de PostCategoria e PostFabricante.
+4. Nao ha validacao de formato de CPF (apenas StringLength 11) nem de ValorDiaria > 0.
+5. Controllers chamados diretamente nos testes nao passam pela validacao automatica do
+   [ApiController]; essa validacao e coberta nos testes de modelo via Validator.
+6. O build gera 19 avisos de nulabilidade (CS8618 e CS8602), sem impacto funcional.
+7. Cobertura nao inclui o front-end (43 funcoes JS) nem Migrations/Program.cs.
