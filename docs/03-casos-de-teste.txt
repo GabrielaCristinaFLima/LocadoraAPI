@@ -1,0 +1,115 @@
+﻿CASOS DE TESTE - ESTRATEGIA E DISTRIBUICAO
+
+Tecnicas aplicadas:
+- Particao de equivalencia: registro existente / inexistente, dado valido / invalido
+- Analise de valor-limite: saldo igual a diaria; devolucao no mesmo dia (minimo de 1 diaria)
+- Teste de regra de negocio: disponibilidade do veiculo, saldo do cliente, calculo de diarias,
+  liberacao do veiculo na devolucao e na exclusao
+- Teste de modelo: DataAnnotations (Required, StringLength, EmailAddress), valores padrao,
+  indices unicos de CPF e placa no DbContext
+- Isolamento: cada teste usa um banco EF Core InMemory novo (TestDb.NovoBanco)
+
+Distribuicao (total 86):
+  AlugueisControllerTests ........ 20  (GET, POST com 5 validacoes, devolucao, DELETE)
+  VeiculosControllerTests ........ 12  (CRUD + fabricante/categoria invalidos)
+  ClientesControllerTests ........ 10  (CRUD)
+  CategoriasControllerTests ...... 10  (CRUD)
+  FabricantesControllerTests ..... 10  (CRUD)
+  RelatoriosControllerTests ....... 9  (5 filtros/relatorios)
+  ModelsEContextTests ............ 15  (modelos, DTO e DbContext)
+
+Como executar todos:
+  dotnet test
+
+LISTA COMPLETA GERADA PELO dotnet test --list-tests:
+------------------------------------------------------------
+Execu├º├úo de teste para C:\Users\rafae\OneDrive\├ürea de Trabalho\TrabalhodeTeste\LocadoraAPI.Tests\bin\Debug\net9.0\LocadoraAPI.Tests.dll (.NETCoreApp,Version=v9.0)
+Vers├úo do VSTest 18.0.1 (x64)
+
+Os Testes a seguir est├úo dispon├¡veis:
+    LocadoraAPI.Tests.AlugueisControllerTests.GetAlugueis_SemDados_RetornaVazio
+    LocadoraAPI.Tests.AlugueisControllerTests.GetAlugueis_ComDados_IncluiClienteEVeiculo
+    LocadoraAPI.Tests.AlugueisControllerTests.GetAluguel_Existente_Retorna
+    LocadoraAPI.Tests.AlugueisControllerTests.GetAluguel_Inexistente_NotFound
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_VeiculoInexistente_BadRequest
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_VeiculoIndisponivel_BadRequest
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_ClienteInexistente_BadRequest
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_SaldoInsuficiente_BadRequest
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_SaldoIgualADiaria_Permite
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_Valido_CriaAluguelEMarcaVeiculoIndisponivel
+    LocadoraAPI.Tests.AlugueisControllerTests.PostAluguel_Valido_NaoDebitaSaldoDoCliente_DocumentaDefeito
+    LocadoraAPI.Tests.AlugueisControllerTests.DevolverVeiculo_AluguelInexistente_NotFound
+    LocadoraAPI.Tests.AlugueisControllerTests.DevolverVeiculo_JaDevolvido_BadRequest
+    LocadoraAPI.Tests.AlugueisControllerTests.DevolverVeiculo_QuilometragemMenorQueAtual_BadRequest
+    LocadoraAPI.Tests.AlugueisControllerTests.DevolverVeiculo_MesmoDia_CobraMinimoDeUmaDiaria
+    LocadoraAPI.Tests.AlugueisControllerTests.DevolverVeiculo_TresDias_CobraTresDiarias
+    LocadoraAPI.Tests.AlugueisControllerTests.DevolverVeiculo_Valido_LiberaVeiculoEAtualizaQuilometragem
+    LocadoraAPI.Tests.AlugueisControllerTests.DeleteAluguel_Inexistente_NotFound
+    LocadoraAPI.Tests.AlugueisControllerTests.DeleteAluguel_EmAndamento_LiberaVeiculo
+    LocadoraAPI.Tests.AlugueisControllerTests.DeleteAluguel_JaConcluido_RemoveSemAlterarVeiculo
+    LocadoraAPI.Tests.CategoriasControllerTests.GetCategorias_SemDados_RetornaVazio
+    LocadoraAPI.Tests.CategoriasControllerTests.GetCategorias_ComDados_RetornaTodas
+    LocadoraAPI.Tests.CategoriasControllerTests.GetCategoria_Existente_Retorna
+    LocadoraAPI.Tests.CategoriasControllerTests.GetCategoria_Inexistente_NotFound
+    LocadoraAPI.Tests.CategoriasControllerTests.PostCategoria_IgnoraIdInformadoEGeraNovo
+    LocadoraAPI.Tests.CategoriasControllerTests.PutCategoria_IdDiferente_BadRequest
+    LocadoraAPI.Tests.CategoriasControllerTests.PutCategoria_Inexistente_NotFound
+    LocadoraAPI.Tests.CategoriasControllerTests.PutCategoria_Valida_Atualiza
+    LocadoraAPI.Tests.CategoriasControllerTests.DeleteCategoria_Inexistente_NotFound
+    LocadoraAPI.Tests.CategoriasControllerTests.DeleteCategoria_Existente_Remove
+    LocadoraAPI.Tests.ClientesControllerTests.GetClientes_SemDados_RetornaListaVazia
+    LocadoraAPI.Tests.ClientesControllerTests.GetClientes_ComDois_RetornaDois
+    LocadoraAPI.Tests.ClientesControllerTests.GetCliente_Existente_RetornaCliente
+    LocadoraAPI.Tests.ClientesControllerTests.GetCliente_Inexistente_RetornaNotFound
+    LocadoraAPI.Tests.ClientesControllerTests.PostCliente_DadosValidos_CriaEPersiste
+    LocadoraAPI.Tests.ClientesControllerTests.PutCliente_IdDiferenteDoCorpo_RetornaBadRequest
+    LocadoraAPI.Tests.ClientesControllerTests.PutCliente_Inexistente_RetornaNotFound
+    LocadoraAPI.Tests.ClientesControllerTests.PutCliente_Valido_AtualizaCampos
+    LocadoraAPI.Tests.ClientesControllerTests.DeleteCliente_Inexistente_RetornaNotFound
+    LocadoraAPI.Tests.ClientesControllerTests.DeleteCliente_Existente_RemoveDoBanco
+    LocadoraAPI.Tests.FabricantesControllerTests.GetFabricantes_SemDados_RetornaVazio
+    LocadoraAPI.Tests.FabricantesControllerTests.GetFabricantes_ComDados_RetornaTodos
+    LocadoraAPI.Tests.FabricantesControllerTests.GetFabricante_Existente_Retorna
+    LocadoraAPI.Tests.FabricantesControllerTests.GetFabricante_Inexistente_NotFound
+    LocadoraAPI.Tests.FabricantesControllerTests.PostFabricante_IgnoraIdInformadoEGeraNovo
+    LocadoraAPI.Tests.FabricantesControllerTests.PutFabricante_IdDiferente_BadRequest
+    LocadoraAPI.Tests.FabricantesControllerTests.PutFabricante_Inexistente_NotFound
+    LocadoraAPI.Tests.FabricantesControllerTests.PutFabricante_Valido_Atualiza
+    LocadoraAPI.Tests.FabricantesControllerTests.DeleteFabricante_Inexistente_NotFound
+    LocadoraAPI.Tests.FabricantesControllerTests.DeleteFabricante_Existente_Remove
+    LocadoraAPI.Tests.ModelsEContextTests.Veiculo_NovoVeiculo_EstaDisponivelPorPadrao
+    LocadoraAPI.Tests.ModelsEContextTests.Fabricante_Construtor_InicializaColecaoDeVeiculos
+    LocadoraAPI.Tests.ModelsEContextTests.Categoria_NovaCategoria_ColecaoDeVeiculosVazia
+    LocadoraAPI.Tests.ModelsEContextTests.Cliente_NovoCliente_ColecaoDeAlugueisVazia
+    LocadoraAPI.Tests.ModelsEContextTests.ClienteCreateDTO_GuardaOsValoresAtribuidos
+    LocadoraAPI.Tests.ModelsEContextTests.Cliente_Valido_NaoTemErros
+    LocadoraAPI.Tests.ModelsEContextTests.Cliente_EmailInvalido_GeraErro
+    LocadoraAPI.Tests.ModelsEContextTests.Cliente_CpfComMaisDe11Caracteres_GeraErro
+    LocadoraAPI.Tests.ModelsEContextTests.Cliente_SemNome_GeraErro
+    LocadoraAPI.Tests.ModelsEContextTests.Veiculo_PlacaComMaisDe8Caracteres_GeraErro
+    LocadoraAPI.Tests.ModelsEContextTests.Veiculo_Valido_NaoTemErros
+    LocadoraAPI.Tests.ModelsEContextTests.Categoria_NomeComMaisDe50Caracteres_GeraErro
+    LocadoraAPI.Tests.ModelsEContextTests.Fabricante_SemNome_GeraErro
+    LocadoraAPI.Tests.ModelsEContextTests.Context_ModeloPossuiIndiceUnicoParaCpfEPlaca
+    LocadoraAPI.Tests.ModelsEContextTests.Context_PersisteECarregaCadaEntidade
+    LocadoraAPI.Tests.RelatoriosControllerTests.VeiculosPorFabricante_FiltraPeloNome
+    LocadoraAPI.Tests.RelatoriosControllerTests.VeiculosPorFabricante_SemCorrespondencia_RetornaVazio
+    LocadoraAPI.Tests.RelatoriosControllerTests.AlugueisAtivos_RetornaSomenteNaoDevolvidos
+    LocadoraAPI.Tests.RelatoriosControllerTests.HistoricoCliente_CpfSemAlugueis_NotFound
+    LocadoraAPI.Tests.RelatoriosControllerTests.HistoricoCliente_RetornaOrdenadoDoMaisRecenteParaOMaisAntigo
+    LocadoraAPI.Tests.RelatoriosControllerTests.HistoricoCliente_NaoMisturaAlugueisDeOutroCliente
+    LocadoraAPI.Tests.RelatoriosControllerTests.VeiculosDisponiveisPorCategoria_FiltraCategoriaEDisponibilidade_SemDiferenciarCaixa
+    LocadoraAPI.Tests.RelatoriosControllerTests.FaturamentoPorCliente_SemAlugueis_RetornaVazio
+    LocadoraAPI.Tests.RelatoriosControllerTests.FaturamentoPorCliente_SomaPorClienteEOrdenaDecrescente
+    LocadoraAPI.Tests.VeiculosControllerTests.GetVeiculos_SemDados_RetornaListaVazia
+    LocadoraAPI.Tests.VeiculosControllerTests.GetVeiculos_ComDados_RetornaComFabricanteECategoria
+    LocadoraAPI.Tests.VeiculosControllerTests.GetVeiculo_Existente_RetornaComRelacionamentos
+    LocadoraAPI.Tests.VeiculosControllerTests.GetVeiculo_Inexistente_NotFoundComMensagem
+    LocadoraAPI.Tests.VeiculosControllerTests.PostVeiculo_Valido_CriaEPersiste
+    LocadoraAPI.Tests.VeiculosControllerTests.PostVeiculo_FabricanteInvalido_BadRequest
+    LocadoraAPI.Tests.VeiculosControllerTests.PostVeiculo_CategoriaInvalida_BadRequest
+    LocadoraAPI.Tests.VeiculosControllerTests.PutVeiculo_IdDiferente_BadRequest
+    LocadoraAPI.Tests.VeiculosControllerTests.PutVeiculo_Inexistente_NotFound
+    LocadoraAPI.Tests.VeiculosControllerTests.PutVeiculo_Valido_AtualizaQuilometragem
+    LocadoraAPI.Tests.VeiculosControllerTests.DeleteVeiculo_Inexistente_NotFound
+    LocadoraAPI.Tests.VeiculosControllerTests.DeleteVeiculo_Existente_Remove
