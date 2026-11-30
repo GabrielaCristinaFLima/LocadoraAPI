@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualidade e testes | LocadoraAPI</title>
+<style>
+:root{--ink:#f4f6fb;--muted:#aab5c7;--bg:#101827;--panel:#19263a;--line:#2a3b54;--cyan:#52d6c7;--blue:#83a9ff;--gold:#ffd17c;--red:#ff9292}
+*{box-sizing:border-box}body{margin:0;background:#080d16;color:var(--ink);font:18px/1.5 "Segoe UI",Arial,sans-serif}.deck{height:100dvh;display:grid;place-items:center}.slide{display:none;width:min(100vw,177.78vh);height:min(56.25vw,100vh);padding:5.3% 7%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 5%,#203858 0,transparent 38%),linear-gradient(135deg,#101827,#111d2d 65%,#132238)}.slide.active{display:flex;flex-direction:column}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8em}.title{font-size:clamp(2rem,5vw,4rem);line-height:1.08;letter-spacing:-.035em;margin:.5em 0 .3em;max-width:1000px}.subtitle{font-size:1.3em;color:var(--muted);max-width:850px}.foot{position:absolute;bottom:4%;left:7%;right:7%;border-top:1px solid var(--line);padding-top:1%;display:flex;justify-content:space-between;color:var(--muted);font-size:.72em}.grid{display:grid;gap:2%;margin-top:3%;flex:1}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.card{background:linear-gradient(145deg,#1a2940,#162237);border:1px solid var(--line);border-radius:18px;padding:5% 6%;min-height:0}.card h3{font-size:1.05em;margin:.1em 0 .55em;color:var(--cyan)}.card p,.card li{font-size:.86em;color:#d5dce8;margin:.3em 0}.card ul{padding-left:1.1em;margin:.4em 0}.metric{font-size:clamp(2.2rem,5vw,4.2rem);font-weight:750;line-height:1;color:#fff;letter-spacing:-.04em}.metric-label{color:var(--muted);font-size:.8em;margin-top:.6em}.accent{color:var(--cyan)}.gold{color:var(--gold)}.red{color:var(--red)}.blue{color:var(--blue)}.bigline{font-size:1.5em;line-height:1.35;max-width:1000px;margin:3% 0}.bar{height:12px;background:#304057;border-radius:99px;overflow:hidden;margin:.65em 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px}.rows{display:grid;gap:1.2em;margin-top:2%}.row{display:grid;grid-template-columns:230px 1fr 90px;align-items:center;gap:18px;color:#dce3ef}.row .bar{margin:0}.small{font-size:.72em;color:var(--muted)}.pill{display:inline-block;border:1px solid #38625f;border-radius:999px;padding:.35em .8em;color:var(--cyan);font-size:.75em;margin:.4em .3em 0 0}.controls{position:fixed;right:20px;bottom:14px;z-index:4;display:flex;align-items:center;gap:10px;color:#c6d0df;font:14px "Segoe UI",Arial}.controls button{background:#1e2c41;border:1px solid #43546b;border-radius:9px;color:white;padding:8px 13px;cursor:pointer}.controls button:hover{background:#2d415d}.key{font-size:12px;color:#8d9bb0}.highlight{border-left:4px solid var(--gold);padding:.15em 0 .15em 1em;color:#f0e4cd}.center{justify-content:center}.logo{font-size:1em;font-weight:700;letter-spacing:.06em;color:var(--cyan)}
+@media(max-width:700px){.slide{font-size:12px;padding:6%}.grid{gap:8px}.card{padding:5%}.row{grid-template-columns:130px 1fr 55px}.foot{left:6%;right:6%}}
+@media print{body{background:white}.deck{height:auto;display:block}.slide,.slide.active{display:flex!important;width:13.333in;height:7.5in;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}.controls{display:none}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="Apresentação LocadoraAPI">
+<section class="slide active">
+ <div class="eyebrow">Relatório de qualidade de software · 30 nov 2026</div>
+ <div class="title">Testes e cobertura<br><span class="accent">LocadoraAPI</span></div>
+ <div class="subtitle">O que foi testado, o que os números mostram e quais pontos merecem atenção.</div>
+ <div style="margin-top:5%"><span class="pill">ASP.NET Core · .NET 9</span><span class="pill">86 testes automatizados</span><span class="pill">xUnit + Coverlet</span></div>
+ <div class="foot"><span>Apresentação de entrega</span><span>01 / 08</span></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">01 · Contexto</div><div class="title">O que avaliamos</div>
+ <div class="grid g2">
+  <article class="card"><h3>Produto</h3><p>API para gerenciamento de locações de veículos: clientes, veículos, categorias, fabricantes, aluguéis e relatórios.</p><p>Stack: C#, ASP.NET Core Web API e Entity Framework Core 9.</p></article>
+  <article class="card"><h3>Escopo da medição</h3><p>13 classes C# de produção: 6 controllers, 5 modelos, 1 DTO e 1 contexto.</p><p class="small">Migrations, Program.cs e o front-end estático ficaram fora da coleta.</p></article>
+ </div>
+ <div class="bigline">A pergunta central: <span class="accent">as principais regras e respostas da API estão exercitadas por testes?</span></div>
+ <div class="foot"><span>Qualidade e cobertura · LocadoraAPI</span><span>02 / 08</span></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">02 · Conjunto de testes</div><div class="title">86 casos, sete suítes</div>
+ <div class="grid g4">
+  <article class="card"><div class="metric">20</div><div class="metric-label">Aluguéis</div><p>Criação, devolução e exclusão</p></article>
+  <article class="card"><div class="metric">15</div><div class="metric-label">Modelos e contexto</div><p>Validações e persistência</p></article>
+  <article class="card"><div class="metric">32</div><div class="metric-label">Cadastros</div><p>Veículos, clientes, categorias e fabricantes</p></article>
+  <article class="card"><div class="metric">9</div><div class="metric-label">Relatórios</div><p>Filtros, histórico e faturamento</p></article>
+ </div>
+ <div class="grid g2" style="flex:0;margin-top:2%"><article class="card"><h3>Como foram pensados</h3><p>Partições válido/inválido, existente/inexistente, valores-limite e regras de negócio.</p></article><article class="card"><h3>Isolamento</h3><p>Cada caso usa um banco EF Core InMemory novo para reduzir interferência entre testes.</p></article></div>
+ <div class="foot"><span>Qualidade e cobertura · LocadoraAPI</span><span>03 / 08</span></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">03 · Resultado</div><div class="title">Cobertura alta no escopo medido</div>
+ <div class="grid g3">
+  <article class="card"><div class="metric accent">98,5%</div><div class="metric-label">Linhas · 416 de 422</div><div class="bar"><span style="width:98.5%"></span></div></article>
+  <article class="card"><div class="metric blue">95%</div><div class="metric-label">Ramos · 57 de 60</div><div class="bar"><span style="width:95%"></span></div></article>
+  <article class="card"><div class="metric gold">100%</div><div class="metric-label">Métodos exercitados · 85 de 85</div><div class="bar"><span style="width:100%"></span></div></article>
+ </div>
+ <div class="grid g2" style="flex:0;margin-top:2%"><article class="card"><h3>Execução</h3><p><b>86 aprovados · 0 falhos · 0 ignorados</b></p></article><article class="card"><h3>Critério acadêmico</h3><p>13 classes, 33 métodos declarados e 98,5% de linhas: os mínimos informados foram atendidos.</p></article></div>
+ <div class="foot"><span>Coleta com Coverlet + ReportGenerator · 30/11/2026</span><span>04 / 08</span></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">04 · Onde estão os testes</div><div class="title">Regras importantes exercitadas</div>
+ <div class="grid g2">
+  <article class="card"><h3>Fluxo de aluguel</h3><ul><li>Veículo e cliente existentes</li><li>Veículo indisponível ou saldo insuficiente</li><li>Saldo igual ao valor da diária</li><li>Devolução, quilometragem e liberação do veículo</li><li>Mínimo de uma diária, inclusive no mesmo dia</li></ul></article>
+  <article class="card"><h3>Cadastros e relatórios</h3><ul><li>CRUD e respostas para IDs inexistentes</li><li>Referências inválidas de fabricante/categoria</li><li>Validações de modelos e valores padrão</li><li>Filtros, histórico ordenado e faturamento</li><li>Persistência e configuração do contexto</li></ul></article>
+ </div>
+ <div class="foot"><span>Qualidade e cobertura · LocadoraAPI</span><span>05 / 08</span></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">05 · Achado principal</div><div class="title">Um teste também revelou um defeito</div>
+ <div class="card" style="margin-top:2%;padding:3% 4%"><div class="eyebrow gold">Criação de aluguel</div><div class="bigline" style="margin:1% 0">A API <span class="gold">valida o saldo</span> do cliente, mas <span class="red">não debita</span> o valor da locação.</div><p>O comportamento atual está documentado em um teste. O próximo passo é corrigir a regra e atualizar o teste para exigir o débito.</p></div>
+ <div class="grid g2" style="flex:0;margin-top:2%"><article class="card"><h3>Outros pontos</h3><p>Validar CPF além do comprimento e impedir diária menor ou igual a zero.</p></article><article class="card"><h3>Identificador</h3><p>POST de veículo não zera um ID enviado pelo cliente, ao contrário de outras entidades.</p></article></div>
+ <div class="foot"><span>Qualidade e cobertura · LocadoraAPI</span><span>06 / 08</span></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">06 · Limites da evidência</div><div class="title">O que a cobertura não comprova</div>
+ <div class="grid g2">
+  <article class="card"><h3>Banco InMemory</h3><p>Não aplica índices únicos. CPF e placa duplicados precisam de teste com provedor relacional.</p></article>
+  <article class="card"><h3>Pipeline HTTP</h3><p>Controllers são chamados diretamente; a validação automática de [ApiController] pede teste de integração.</p></article>
+  <article class="card"><h3>Concorrência</h3><p>As 6 linhas e 3 ramos descobertos pertencem ao tratamento de concorrência em três operações PUT.</p></article>
+  <article class="card"><h3>Fora do escopo</h3><p>Front-end (43 funções JS), migrations e Program.cs não entram nos percentuais apresentados.</p></article>
+ </div>
+ <div class="foot"><span>98,5% é cobertura do escopo definido, não garantia de ausência de defeitos</span><span>07 / 08</span></div>
+</section>
+<section class="slide center">
+ <div class="eyebrow">07 · Encerramento</div><div class="title">Conclusão e próximos passos</div>
+ <div class="grid g3">
+  <article class="card"><h3>1 · Corrigir</h3><p>Debitar o saldo na locação e validar CPF, diária e ID do veículo.</p></article>
+  <article class="card"><h3>2 · Integrar</h3><p>Adicionar testes com banco relacional e chamadas pelo pipeline HTTP.</p></article>
+  <article class="card"><h3>3 · Revisar</h3><p>Tratar os 19 avisos de nulabilidade e cobrir os fluxos de concorrência.</p></article>
+ </div>
+ <div class="bigline"><span class="accent">86 testes aprovados.</span> Os critérios de cobertura foram atendidos e os testes também apontaram prioridades concretas de melhoria.</div>
+ <div class="subtitle">Obrigado! · Perguntas?</div>
+ <div class="foot"><span>Relatório técnico de qualidade e cobertura · LocadoraAPI</span><span>08 / 08</span></div>
+</section>
+</main>
+<nav class="controls" aria-label="Controles da apresentação"><span class="key">← → para navegar · F para tela cheia</span><button id="prev" aria-label="Slide anterior">←</button><span id="counter">1 / 8</span><button id="next" aria-label="Próximo slide">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.querySelector('#counter').textContent=`${current+1} / ${slides.length}`;document.title=`${current+1}/${slides.length} · LocadoraAPI`;}document.querySelector('#prev').onclick=()=>show(current-1);document.querySelector('#next').onclick=()=>show(current+1);document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}});
+</script>
+</body></html>
